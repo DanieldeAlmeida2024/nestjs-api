@@ -59,4 +59,6 @@ Material de origem: [Imersão Full Cycle](https://imersao.fullcycle.com.br/).
 
 A criação de rotas valida o retorno do Google Maps **antes** de persistir no MongoDB e publicar `RouteCreated`. O produtor aceita até **300 etapas** (até **600 coordenadas**, duas por etapa), exige distância e duração inteiras não negativas e rejeita coordenadas inexistentes ou fora dos intervalos de latitude/longitude. Esse orçamento acompanha o contrato `GO-SIM 1.2.0` do [simulador Go](https://github.com/DanieldeAlmeida2024/golang-simulator).
 
+O serviço de direções confirma que a origem e o destino têm latitude entre −90 e 90 e longitude entre −180 e 180. Respostas sem corpo ou com coordenadas fora desses limites geram HTTP 502. Na criação da rota, etapas nulas também seguem esse tratamento.
+
 Respostas de direções inválidas geram erro explícito de gateway (**502**), sem gravação de rota nem publicação Kafka. Isso não resolve a possibilidade de falha de Kafka **depois** de uma rota válida já ter sido gravada; para consistência forte ainda é necessário um outbox transacional e processamento idempotente.

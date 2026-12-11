@@ -102,7 +102,8 @@ A suíte original de cinco arquivos permanece em `unit-tests.yml`. O build é ga
 | NEST-T17a | Nenhuma rota ou nenhuma etapa | HTTP 502; não persistir |
 | NEST-T17b | Latitude fora da faixa ou campos ausentes | HTTP 502; não persistir |
 | NEST-T17c | Distância negativa | HTTP 502; não persistir |
+| NEST-T17d | Lista de etapas contém item nulo | HTTP 502, sem escrita Prisma ou publicação Kafka |
 
 Arquivo: `src/routes/routes.service.spec.ts`. O CI exercita os cenários com mocks das respostas de Google Directions, Prisma e Kafka. **Não substitui teste E2E** entre produtor, broker e simulador Go. O contrato de mensagem deve ser revisto nos dois projetos quando o orçamento de pontos for alterado.
 
-| NEST-T18 | Google Directions retorna ZERO_RESULTS ou legs sem coordenadas | `BadGatewayException` (502) em vez de `TypeError` | `src/maps/directions/directions.service.spec.ts` |
+| NEST-T18 | Google Directions retorna corpo nulo, ZERO_RESULTS ou origem/destino sem coordenadas ou fora da faixa | `BadGatewayException` (502). Latitude ±90 e longitude ±180 são aceitas quando válidas. | `src/maps/directions/directions.service.spec.ts` |

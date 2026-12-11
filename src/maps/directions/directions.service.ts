@@ -2,9 +2,20 @@ import { BadGatewayException, Injectable } from '@nestjs/common';
 import {
   DirectionsRequest,
   Client as GoogleMapsClient,
+  LatLngLiteral,
   TravelMode,
 } from '@googlemaps/google-maps-services-js';
 import { ConfigService } from '@nestjs/config';
+
+function localizacaoValida(localizacao: LatLngLiteral | undefined): boolean {
+  return (
+    !!localizacao &&
+    Number.isFinite(localizacao.lat) &&
+    Math.abs(localizacao.lat) <= 90 &&
+    Number.isFinite(localizacao.lng) &&
+    Math.abs(localizacao.lng) <= 180
+  );
+}
 
 @Injectable()
 export class DirectionsService {
@@ -25,13 +36,11 @@ export class DirectionsService {
     });
     // ZERO_RESULTS and malformed upstream responses must not crash with
     // an unhandled TypeError while constructing the request projection.
-    const leg = data.routes?.[0]?.legs?.[0];
+    const leg = data?.routes?.[0]?.legs?.[0];
     if (
       !leg ||
-      !Number.isFinite(leg.start_location?.lat) ||
-      !Number.isFinite(leg.start_location?.lng) ||
-      !Number.isFinite(leg.end_location?.lat) ||
-      !Number.isFinite(leg.end_location?.lng)
+      !localizacaoValida(leg.start_location) ||
+      !localizacaoValida(leg.end_location)
     ) {
       throw new BadGatewayException('Google Maps não retornou uma rota com coordenadas válidas');
     }
