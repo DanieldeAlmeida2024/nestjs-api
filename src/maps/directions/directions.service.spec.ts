@@ -53,22 +53,47 @@ describe('DirectionsService — contrato Google Maps', () => {
   it.each([
     ['latitude de origem', { lat: 90.01, lng: 0 }, { lat: 0, lng: 0 }],
     ['longitude de destino', { lat: 0, lng: 0 }, { lat: 0, lng: -180.01 }],
-  ])('recusa %s fora do intervalo geográfico', async (_case, origem, destino) => {
-    google.directions.mockResolvedValue({
-      data: { status: 'OK', routes: [{ legs: [{
-        start_location: origem, end_location: destino,
-      }] }] },
-    });
-    await expect(service.getDirections('origem', 'destino')).rejects.toThrow(BadGatewayException);
-  });
+  ])(
+    'recusa %s fora do intervalo geográfico',
+    async (_case, origem, destino) => {
+      google.directions.mockResolvedValue({
+        data: {
+          status: 'OK',
+          routes: [
+            {
+              legs: [
+                {
+                  start_location: origem,
+                  end_location: destino,
+                },
+              ],
+            },
+          ],
+        },
+      });
+      await expect(service.getDirections('origem', 'destino')).rejects.toThrow(
+        BadGatewayException,
+      );
+    },
+  );
 
   it('aceita os limites inclusivos de latitude e longitude', async () => {
     const origem = { lat: -90, lng: -180 };
     const destino = { lat: 90, lng: 180 };
     google.directions.mockResolvedValue({
-      data: { status: 'OK', routes: [{ legs: [{
-        start_location: origem, end_location: destino,
-      }] }] },
+      data: {
+        status: 'OK',
+        routes: [
+          {
+            legs: [
+              {
+                start_location: origem,
+                end_location: destino,
+              },
+            ],
+          },
+        ],
+      },
     });
     const result = await service.getDirections('origem', 'destino');
     expect(result.request.origin.location).toEqual(origem);

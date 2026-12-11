@@ -100,7 +100,13 @@ describe('RoutesService — domínio de rotas sem rede externa', () => {
   it.each([
     ['sem pernas', { ...maps, routes: [] }],
     ['sem etapas', { ...maps, routes: [{ legs: [{ ...maps.routes[0].legs[0], steps: [] }] }] }],
-    ['etapa nula', { ...maps, routes: [{ legs: [{ ...maps.routes[0].legs[0], steps: [null] }] }] }],
+    [
+      'etapa nula',
+      {
+        ...maps,
+        routes: [{ legs: [{ ...maps.routes[0].legs[0], steps: [null] }] }],
+      },
+    ],
     ['coordenadas fora do globo', {
       ...maps,
       routes: [{ legs: [{ ...maps.routes[0].legs[0],
