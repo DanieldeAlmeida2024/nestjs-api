@@ -1,6 +1,9 @@
 import { BadGatewayException } from '@nestjs/common';
 import { MAX_ROUTE_SIMULATION_POINTS, RoutesService } from './routes.service';
 
+// O produtor é injetado abaixo. O teste de domínio não precisa do binding nativo.
+jest.mock('@confluentinc/kafka-javascript', () => ({}));
+
 describe('RoutesService — domínio de rotas sem rede externa', () => {
   const directions = { getDirections: jest.fn() };
   const prisma = {
@@ -97,6 +100,13 @@ describe('RoutesService — domínio de rotas sem rede externa', () => {
   it.each([
     ['sem pernas', { ...maps, routes: [] }],
     ['sem etapas', { ...maps, routes: [{ legs: [{ ...maps.routes[0].legs[0], steps: [] }] }] }],
+    [
+      'etapa nula',
+      {
+        ...maps,
+        routes: [{ legs: [{ ...maps.routes[0].legs[0], steps: [null] }] }],
+      },
+    ],
     ['coordenadas fora do globo', {
       ...maps,
       routes: [{ legs: [{ ...maps.routes[0].legs[0],

@@ -1,5 +1,10 @@
 # Controle de versões — nestjs-api
 
+## NEST 1.4.1 · 10/12/2026 — coordenadas e respostas incompletas do Maps
+
+- Valida a faixa geográfica de origem e destino antes de preparar a resposta de direções. Corpo nulo e pontos fora da faixa retornam HTTP 502.
+- Uma etapa nula é rejeitada antes de persistir a rota ou publicar o evento Kafka. Os cenários NEST-T17d e NEST-T18 cobrem os casos com dependências simuladas.
+
 Versão **1.1.0 proposta**, 11/11/2026. Base de código: `4d06f21327dd1702c2c7f33bcd5e1ba52d867c40`.
 
 | ID | Documento | Versão |

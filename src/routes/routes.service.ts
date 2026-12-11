@@ -39,8 +39,8 @@ export class RoutesService {
     }
 
     const directions = legs.steps.flatMap((step) => [
-      { lat: step.start_location?.lat, lng: step.start_location?.lng },
-      { lat: step.end_location?.lat, lng: step.end_location?.lng },
+      { lat: step?.start_location?.lat, lng: step?.start_location?.lng },
+      { lat: step?.end_location?.lat, lng: step?.end_location?.lng },
     ]);
     if (directions.some(({ lat, lng }) =>
       typeof lat !== 'number' || !Number.isFinite(lat) || Math.abs(lat) > 90 ||
